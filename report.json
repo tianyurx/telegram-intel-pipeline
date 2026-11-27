@@ -1,0 +1,118 @@
+{
+  "as_of": "2026-11-26T16:00:00Z",
+  "mode": "synthetic-offline-replay",
+  "analysis_provider": "hand-authored fixture; no model call",
+  "input_count": 8,
+  "accepted_count": 4,
+  "rejected": [
+    {
+      "row": 4,
+      "reason": "duplicate id or canonical URL"
+    },
+    {
+      "row": 5,
+      "reason": "stale"
+    },
+    {
+      "row": 6,
+      "reason": "future or inconsistent timestamp"
+    },
+    {
+      "row": 7,
+      "reason": "nonempty strings required"
+    }
+  ],
+  "events": [
+    {
+      "event": "harbor-results",
+      "title": "海港软件：收入增长，现金流仍需观察",
+      "evidence": [
+        {
+          "id": "S1",
+          "kind": "filing",
+          "source": "示例公司公告",
+          "url": "https://example.com/filings/harbor-q3",
+          "published_at": "2026-11-26T12:00:00Z",
+          "observed_at": "2026-11-26T12:05:00Z",
+          "title": "海港软件：收入增长，现金流仍需观察",
+          "body": "虚构公司海港软件公布季度收入增长 12%，经营现金流下降 8%。",
+          "event": "harbor-results",
+          "stance": "support"
+        },
+        {
+          "id": "S2",
+          "kind": "rss",
+          "source": "示例行业通讯",
+          "url": "https://example.com/news/harbor-results",
+          "published_at": "2026-11-26T12:15:00Z",
+          "observed_at": "2026-11-26T12:20:00Z",
+          "title": "海港软件季度收入增长",
+          "body": "引用公司公告的收入数字；未提供独立采访或核实。",
+          "event": "harbor-results",
+          "stance": "context"
+        },
+        {
+          "id": "S3",
+          "kind": "telegram",
+          "source": "示例研究讨论",
+          "url": "https://example.com/discussion/harbor-cashflow",
+          "published_at": "2026-11-26T12:25:00Z",
+          "observed_at": "2026-11-26T12:30:00Z",
+          "title": "关注海港软件现金流变化",
+          "body": "研究者质疑增长质量，关注经营现金流下降与回款周期。此消息是观点。",
+          "event": "harbor-results",
+          "stance": "challenge"
+        }
+      ],
+      "analysis": {
+        "event": "harbor-results",
+        "summary": "海港软件收入增长 12%，经营现金流下降 8%。行业通讯转述公告，讨论源对增长质量提出质疑。",
+        "implication": "收入与现金流方向不一致，后续观察回款情况；转述报道不能增加独立证据数量。",
+        "uncertainty": "缺少现金流下降的具体原因、可比期调整与后续回款数据，尚不足以判断趋势。",
+        "evidence_ids": [
+          "S1",
+          "S2",
+          "S3"
+        ]
+      },
+      "conflict": true,
+      "review_required": true,
+      "route": "review"
+    },
+    {
+      "event": "regional-activity",
+      "title": "区域活动指数回升，单期变化待验证",
+      "evidence": [
+        {
+          "id": "S4",
+          "kind": "macro",
+          "source": "示例统计公告",
+          "url": "https://example.com/macro/activity",
+          "published_at": "2026-11-26T13:00:00Z",
+          "observed_at": "2026-11-26T13:05:00Z",
+          "title": "区域活动指数回升，单期变化待验证",
+          "body": "虚构区域活动指数从 49.8 升至 50.4。样本与修订信息尚未提供。",
+          "event": "regional-activity",
+          "stance": "context"
+        }
+      ],
+      "analysis": {
+        "event": "regional-activity",
+        "summary": "区域活动指数由 49.8 升至 50.4，本期有所回升。",
+        "implication": "作为后续观察线索，等待下一期及分项数据验证。",
+        "uncertainty": "只有一条公告，缺少样本、修订与长期序列；不能从单期变化推导交易结论。",
+        "evidence_ids": [
+          "S4"
+        ]
+      },
+      "conflict": false,
+      "review_required": false,
+      "route": "brief"
+    }
+  ],
+  "delivery": {
+    "state": "not_attempted",
+    "message_id": null
+  },
+  "run_id": "25199c3947774be8"
+}
